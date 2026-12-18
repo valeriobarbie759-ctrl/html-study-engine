@@ -1,0 +1,143 @@
+<style>
+/* ==================== 简答/论述树形模块（全量接入主题变量） ==================== */
+
+.tree-unit { margin-bottom: 14px; }
+
+/* ===== Stem（题目栏）===== */
+.stem {
+    font-size: 0.95rem; font-weight: 700; color: var(--accent);
+    margin-bottom: 6px; padding: 8px 10px;
+    background: var(--stem-bg); border-radius: 8px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 4px;
+}
+.stem-text { flex: 1; min-width: 200px; line-height: 1.9; }
+.stem-btns { display: flex; gap: 3px; flex-shrink: 0; margin-left: auto; }
+.stem-btn {
+    padding: 5px 12px; border-radius: 10px;
+    cursor: pointer; font-size: 0.8rem;
+    font-weight: 600; font-family: inherit; border: 1.5px solid;
+}
+
+/* ===== 树形结构容器：居中 ===== */
+.tree-container { display: flex; justify-content: center; }
+.tree-root { width: 400px; }
+.branch-wrap, .branch-children, .leaf, .branch-tape { max-width: 100%; box-sizing: border-box; }
+.tree-compact-card { display: none; }
+._tree_compact .tree-container { display: none; }
+._tree_compact .tree-compact-card { display: block; }
+._tree_compact .stem-btns { display: none; }
+._tree_compact .tree-point-cards .tree-container { display: flex; }
+.tree-point-cards .tree-root { max-width: 100%; }
+.tree-point-cards .leaf-back { white-space: pre-line; }
+.tree-point-notes { margin: 8px auto; max-width: 400px; }
+
+/* ===== 枝干胶带 ===== */
+.branch-wrap { margin: 3px 0; }
+.branch-tape {
+    display: inline-block; cursor: pointer; text-align: left;
+    background-color: var(--tape-color); border: 1px solid var(--tape-border);
+    color: transparent; user-select: none;
+    background-image: var(--tape-pattern, none); background-size: var(--tape-pattern-size, 18px 18px);
+    box-shadow: var(--tape-edge-shadow);
+    border-radius: 5px;
+    padding: 5px 10px; white-space: nowrap; font-size: 0.88rem; font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+    box-sizing: border-box;
+}
+.branch-tape:hover { transform: translateY(-1px); box-shadow: var(--tape-hover-shadow); }
+.branch-tape.revealed {
+    background: var(--stem-bg); color: var(--accent);
+    border-color: var(--card-border);
+    background-image: none; box-shadow: none;
+}
+.branch-children {
+    display: none;
+    margin: 3px 0 3px 14px; padding-left: 8px;
+    border-left: 2px dashed var(--btn-border);
+}
+.branch-children.show { display: block; }
+.branch-children.no-connect { border-left: none; }
+
+/* ===== 叶子（翻卡） ===== */
+.leaf { perspective: 1000px; cursor: pointer; margin: 3px 0; max-width: 100%; }
+.leaf-inner { display: grid; transition: transform 0.4s; transform-style: preserve-3d; }
+.leaf.flipped .leaf-inner { transform: rotateY(180deg); }
+.leaf-front, .leaf-back {
+    grid-area: 1/1/2/2; backface-visibility: hidden;
+    border-radius: 7px; padding: 8px 12px; font-size: 0.88rem; line-height: 1.6;
+    min-width: 40px;
+}
+.leaf-front {
+    background: var(--flip-front-bg); border: 1.5px solid var(--flip-front-border);
+    font-weight: 700; color: var(--flip-front-text);
+    display: flex; align-items: center; justify-content: center;
+}
+.leaf-back {
+    background: var(--flip-back-bg); border: 1.5px solid var(--flip-back-border);
+    color: var(--flip-back-text); text-align: left; transform: rotateY(180deg);
+}
+
+/* ===== 简洁模式卡片 ===== */
+.compact-card { perspective: 1000px; cursor: pointer; margin: 10px auto; width: min(80vw, 420px); }
+.compact-inner { display: grid; transition: transform 0.5s; transform-style: preserve-3d; }
+.compact-card.flipped .compact-inner { transform: rotateY(180deg); }
+.compact-front, .compact-back {
+    grid-area: 1/1/2/2; backface-visibility: hidden;
+    border-radius: 9px; padding: 14px;
+    font-size: 0.95rem; line-height: 1.7;
+}
+.compact-front {
+    background: var(--flip-front-bg); border: 1.5px solid var(--flip-front-border);
+    font-weight: 700; color: var(--flip-front-text);
+    text-align: center; min-height: 60px;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+}
+.compact-back {
+    background: var(--flip-back-bg); border: 1.5px solid var(--flip-back-border);
+    color: var(--flip-back-text); text-align: left; transform: rotateY(180deg);
+    line-height: 1.8;
+}
+.compact-hint {
+    text-align: left; display: inline-block;
+    color: var(--flip-front-text); opacity: 0.86; font-size: 0.85rem;
+    margin: 8px auto 0; line-height: 1.6;
+}
+.tree-unit .q-num { color: var(--q-num); margin-right: 4px; font-weight: 700; }
+
+/* ===== 冻结标题 ===== */
+.frozen-title-bar {
+    display: none; position: fixed;
+    left: 0; right: 0; z-index: 200;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.14);
+    margin: 0; border-radius: 0;
+}
+.frozen-title-bar.visible { display: flex; }
+
+@media (max-width: 767px) {
+    .stem { max-width: 100%; }
+    .tree-root { max-width: 100%; width: 100%; box-sizing: border-box; }
+    .compact-card { max-width: 100%; box-sizing: border-box; }
+    .frozen-title-bar { max-width: 100%; }
+}
+
+/* ==================== 左手模式（仅手机） ==================== */
+@media (max-width: 767px) {
+.left-hand-mode .stem { flex-wrap: wrap; }
+.left-hand-mode .stem-btns { margin-left: 0; justify-content: flex-start; width: 100%; margin-top: 6px; }
+.left-hand-mode .branch-reset { margin-left: 0; margin-right: auto; }
+}
+
+/* ===== FEATURE_REGISTRY 辅助弹窗样式 ===== */
+.logic-chain-text { background: var(--submit-bg); border-left: 3px solid var(--submit-border); padding: 10px 12px; border-radius: 0 6px 6px 0; line-height: 2; color: var(--text); font-size: 0.85rem; }
+.compare-flip-grid { display: flex; flex-direction: column; gap: 6px; }
+.compare-flip-row { display: flex; gap: 6px; align-items: stretch; }
+.compare-flip-label { flex: 0 0 80px; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 0.8rem; color: var(--text-muted); background: var(--stem-bg); border-radius: 6px; padding: 8px 4px; }
+.compare-flip-header { flex: 1; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; color: var(--accent); background: var(--chapter-bg); border-radius: 6px; padding: 8px 4px; }
+.compare-flip-card { flex: 1; perspective: 1000px; cursor: pointer; min-height: 48px; }
+.compare-flip-inner { display: grid; transition: transform 0.5s; transform-style: preserve-3d; height: 100%; }
+.compare-flip-card.flipped .compare-flip-inner { transform: rotateY(180deg); }
+.compare-flip-front, .compare-flip-back { grid-area: 1/1/2/2; backface-visibility: hidden; display: flex; align-items: center; justify-content: center; border-radius: 8px; padding: 10px 12px; font-size: 0.85rem; line-height: 1.5; }
+.compare-flip-front { background: var(--flip-front-bg); border: 1.5px solid var(--flip-front-border); font-weight: 700; color: var(--flip-front-text); }
+.compare-flip-back { background: var(--flip-back-bg); border: 1.5px solid var(--flip-back-border); transform: rotateY(180deg); color: var(--flip-back-text); font-weight: 600; font-size: 0.9rem; }
+</style>

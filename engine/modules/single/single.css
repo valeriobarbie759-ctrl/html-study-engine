@@ -1,0 +1,74 @@
+<style>
+        .options-list { display: flex; flex-direction: column; gap: 0; margin: 8px 0; }
+        .single-row {
+            display: flex; align-items: center; gap: 0;
+            background: var(--opt-bg, #fff); border: 1px solid var(--opt-border, rgba(180, 160, 140, 0.36)); border-radius: 9px;
+            padding: 10px 14px; margin-bottom: 7px; cursor: pointer; font-size: 0.9rem;
+            max-height: 220px; overflow: hidden;
+            clip-path: inset(0 0 0 0);
+            transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            user-select: none;
+        }
+        .single-row:last-child { margin-bottom: 0; }
+        .single-row:active { background: var(--opt-active-bg, #f0ebe0); }
+        .single-row.wrong {
+            clip-path: inset(0 0 100% 0);
+            opacity: 0;
+            max-height: 0;
+            padding-top: 0;
+            padding-bottom: 0;
+            margin-top: 0;
+            margin-bottom: 0;
+            border-width: 0;
+            pointer-events: none;
+            transition:
+                clip-path 0.22s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.18s ease,
+                max-height 0.24s cubic-bezier(0.4, 0, 0.2, 1) 0.06s,
+                padding 0.24s ease 0.06s,
+                margin 0.24s ease 0.06s,
+                border-width 0.18s ease 0.06s;
+        }
+        .single-row.correct { background: var(--opt-correct-bg, #e8f5e9); border-color: var(--opt-correct-border, var(--correct)); box-shadow: 0 0 0 3px var(--opt-correct-glow, rgba(91,140,90,0.2)); font-weight: 700; animation: optionCorrectPop 0.26s cubic-bezier(0.22, 1, 0.36, 1); }
+        .single-row.wrong-flash { background: var(--opt-wrong-flash-bg); border-color: var(--wrong); box-shadow: 0 0 0 3px var(--opt-wrong-flash-glow); animation: optionShake 0.26s ease-in-out; }
+        .wrong-toggle-btn { display: none; padding: 6px 12px; border: 1.5px solid var(--aux-btn-border, #c9a040); background: var(--aux-btn-bg, #fef9e7); border-radius: 14px; cursor: pointer; font-size: 0.75rem; color: var(--aux-btn-text, #8b6914); font-family: inherit; font-weight: 600; }
+        .wrong-toggle-btn.show { display: inline-block; }
+        .wrong-toggle-btn:active { transform: scale(0.95); }
+        .wrong-list { display: none; margin-top: 4px; padding: 8px 12px; width: 100%; box-sizing: border-box; background: var(--wrong-list-bg, #fef5f5); border-left: 3px solid var(--wrong-list-border, #c0392b); border-radius: 0 6px 6px 0; font-size: 0.78rem; color: var(--wrong-list-text, #c0392b); line-height: 1.6; text-align: left; }
+        .wrong-list.show { display: block; animation: subtleFadeSlide 0.2s ease-out; }
+        .wrong-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; margin-top: 8px; width: 100%; }
+        .wrong-actions .btn-reset-q { margin: 0; }
+        .single-row.locked { pointer-events: none; }
+        .choice-feedback { font-weight: 700; text-align: center; margin-top: 6px; font-size: 0.85rem; display: none; }
+        .choice-feedback.show { display: block; }
+        .question-block > .btn-reset-q {
+            padding: 6px 12px; border: 1.5px solid var(--btn-border);
+            background: var(--btn-soft-bg); border-radius: 14px; cursor: pointer;
+            font-size: 0.75rem; font-weight: 600; color: var(--btn-soft-text); font-family: inherit;
+            display: block; margin-top: 10px; margin-left: auto;
+            white-space: nowrap;
+        }
+                .explain-text {
+            display: none; margin-top: 4px; padding: 8px 12px;
+            background: var(--explain-bg, #fef9e7); border-left: 3px solid var(--explain-border, #c9a040);
+            border-radius: 0 6px 6px 0; font-size: 0.8rem; color: var(--explain-text, #5c4a1a); line-height: 1.7;
+            cursor: pointer;
+        }
+        .explain-text.show { display: block; animation: subtleFadeSlide 0.2s ease-out; }
+        .sort-btn-group .btn-reset-q {
+            flex: 1; margin: 0; min-width: 0;
+            display: flex; align-items: center; justify-content: center;
+        }
+        @media (max-width: 767px) {
+        .left-hand-mode .btn-reset-q {
+            margin-left: 0; margin-right: auto;
+        }
+        .left-hand-mode .wrong-actions { align-items: flex-start; }
+        .left-hand-mode .part-feedback-row { flex-direction: row-reverse; }
+        .left-hand-mode .part-feedback-actions { align-items: flex-start; }
+        .left-hand-mode .options-list { text-align: left; }
+        .left-hand-mode .wrong-list { text-align: left; }
+        .left-hand-mode .wrong-toggle-btn { margin-left: 0; margin-right: auto; }
+        .left-hand-mode .sort-btn-group { grid-column: 1; grid-row: 1; justify-self: start; }
+        }
+</style>

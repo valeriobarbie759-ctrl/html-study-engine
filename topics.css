@@ -1,0 +1,36 @@
+.topic-head{display:flex;gap:8px;align-items:center;line-height:1.4;margin-bottom:8px;font-size:13px}
+.topic-label{font-weight:700;color:var(--v13-sem-tricky-fg);white-space:nowrap}
+[data-role-label="变式"] .topic-label{color:var(--v13-sem-mastered-fg)}
+.topic-name{flex:1;min-width:0;color:var(--v13-ink-secondary)}
+.topic-button{background:var(--v13-surf-card);border:1px solid var(--v13-btn-secondary-bd);border-radius:10px;min-height:36px;padding:4px 10px;color:inherit;font:inherit}
+.topic-details{font-size:15px;line-height:1.75;margin:4px 0 16px;overflow-wrap:anywhere}
+.topic-details p{margin:6px 0;white-space:pre-line}
+.topic-details small,.topic-note{color:var(--v13-ink-secondary)}
+.topic-example+.topic-example{margin-top:16px}
+.topic-figure{max-width:100%;display:block;margin:6px auto}
+.topic-copy strong{color:var(--v13-sem-mastered-fg)}
+.part-tape-inline .part-tape-cover:not(.revealed) .katex{visibility:hidden}
+.question-block .katex{font-size:1.08em}
+.question-block .katex-display{overflow-x:auto;overflow-y:hidden;padding:4px}
+
+.question-block.has-solution-image:not(.show-solution-image) .v13-media-strip{display:none!important}
+.topic-button{flex-shrink:0}
+.topic-figure{cursor:zoom-in}
+
+@media(min-width:960px){
+ body.layout-focus .question-block.focus-active.v13-has-media:is(.has-solution-image:not(.show-solution-image),body.touch-mode *){display:block!important;max-width:800px!important}
+ body.desktop-mode.layout-focus .question-block.focus-active.v13-has-media{grid-template-rows:auto;grid-auto-rows:auto;align-content:start}
+ body.desktop-mode.layout-focus .question-block.focus-active.v13-has-media>.v13-media-strip{grid-row:1 / span 7;align-self:start;top:64px}
+ body.desktop-mode.layout-focus .question-block.focus-active.v13-has-media>:not(.v13-media-strip){min-width:0}
+}
+
+@media(min-width:960px) and (max-width:1199px) {
+ body.desktop-mode.layout-focus .question-block.focus-active.v13-has-media{display:block!important;max-width:800px!important}
+ body.desktop-mode.layout-focus .question-block.focus-active.v13-has-media>.v13-media-strip{position:static;margin:10px auto}
+}
+@media(min-width:1200px) {
+ body.desktop-mode.layout-focus .question-block.focus-active.v13-has-media>.v13-media-strip{max-height:calc(100dvh - 112px);overflow-y:auto}
+}
+body.touch-mode .topic-head{flex-wrap:wrap}
+
+.board-source summary{cursor:pointer;padding:8px 0;color:var(--v13-sem-tricky-fg)}

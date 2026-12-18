@@ -1,0 +1,36 @@
+{
+  "title": "纸上漫游 · 考点练习",
+  "bankId": "walk-example-01",
+  "topics": [
+    {
+      "title": "照片说明的三个要素",
+      "source": "示例讲义第 2 页（虚构材料）",
+      "models": [
+        {
+          "id": "fill_caption_1",
+          "type": "fill",
+          "question": "本次作业的照片说明要写清拍摄______、拍摄______和画面中的主要______。",
+          "answers": ["时间", "地点", "事件"],
+          "explain": "读者应能判断什么时候、在哪里、发生了什么。"
+        }
+      ],
+      "variants": [
+        {
+          "id": "judge_caption_1",
+          "type": "judge",
+          "question": "按本次作业要求，“周六清晨，河岸东街”已经是一条完整的照片说明。",
+          "answer": false,
+          "explain": "已有时间和地点，还缺事件。可以补上“志愿者在清理河道”。"
+        },
+        {
+          "id": "single_caption_1",
+          "type": "single",
+          "question": "照片说明写着“周日，读者排队等候签售”。按本次作业要求，还要补哪项信息？",
+          "options": ["A. 活动地点", "B. 相机型号", "C. 照片尺寸", "D. 快门速度"],
+          "correct": "A",
+          "explain": "这次给出了日期和事件，缺的是地点。"
+        }
+      ]
+    }
+  ]
+}

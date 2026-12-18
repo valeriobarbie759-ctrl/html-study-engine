@@ -1,0 +1,80 @@
+<style>
+/* ==================== 全部显示2.0：答案提示框 ==================== */
+        .temp-answer-hint {
+            margin: 10px 0; padding: 12px 14px;
+            background: var(--opt-correct-bg); border: 1.5px solid var(--correct);
+            border-radius: 8px; font-size: 0.85rem; line-height: 1.8;
+            color: var(--text);
+            animation: subtleFadeSlide 0.2s ease-out;
+        }
+        .temp-answer-hint strong {
+            color: var(--correct);
+        }
+
+        /* 全部显示2.0：临时隐藏 */
+        .temp-hide { display: none !important; }
+
+/* ==================== 已掌握标记 ==================== */
+        .mastered-checkbox {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 22px; height: 22px; margin-right: 8px;
+            border-radius: 50%; border: 2px solid var(--mastered-dot-border);
+            background: var(--mastered-dot-bg); cursor: pointer; flex-shrink: 0;
+            transition: all 0.25s; vertical-align: middle;
+            user-select: none;
+        }
+        .mastered-checkbox:hover { border-color: var(--correct); background: var(--mastered-bg); }
+        .mastered-checkbox.checked { border-color: var(--mastered-dot-checked); }
+        .mastered-checkbox::after {
+            content: ''; width: 10px; height: 10px; border-radius: 50%;
+            background: transparent;
+            transform: scale(0.3);
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+        }
+        .mastered-checkbox.checked::after {
+            background: var(--mastered-dot-checked);
+            transform: scale(1);
+        }
+
+        /* 已掌握展开块 */
+        .mastered-fold-row {
+            display: flex; align-items: center; gap: 6px; margin-top: 14px; margin-left: 32px;
+        }
+        .mastered-fold-header { cursor: pointer; user-select: none; flex-shrink: 0; }
+        
+        .mastered-title {
+            font-size: 1rem; font-weight: 700; color: var(--mastered-text); flex: 1;
+            padding-bottom: 4px; border-bottom: 2px solid var(--section-border);
+            display: flex; align-items: center; gap: 8px;
+        }
+        .mastered-count {
+            font-size: 0.85rem; font-weight: 600; color: var(--mastered-text);
+            background: var(--mastered-bg); padding: 1px 10px; border-radius: 10px;
+        }
+        .mastered-container { margin-top: 4px; margin-left: 32px; }
+        .mastered-container.collapsed { display: none; }
+        .hide-mastered .mastered-fold-row,
+        .hide-mastered .mastered-container { display: none !important; }
+
+        /* 已掌握容器显示/隐藏辅助 */
+        .mastered-fold-row.empty { display: none; }
+        @media (max-width: 767px) {
+            .mastered-fold-row,
+            .mastered-container { margin-left: 8px; }
+        }
+
+        /* 已掌握归档/恢复微动效 */
+        .mastered-archiving {
+            opacity: 0 !important;
+            transform: translateX(18px) scale(0.97);
+            transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1) !important;
+            pointer-events: none;
+        }
+        .mastered-settled {
+            animation: masteredSettleIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        @keyframes masteredSettleIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+</style>

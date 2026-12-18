@@ -1,0 +1,64 @@
+<style>
+/* ==================== 桌面布局规则（≥768px） ==================== */
+
+/* 简答论述居中 */
+@media (min-width: 768px) {
+            [id^="sec-short-"], [id^="sec-essay-"] {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            .branch-tape {
+                display: inline-block;
+                width: auto;
+            }
+            .branch-name.show {
+                display: inline-block;
+                width: auto;
+                text-align: left;
+            }
+            .branch-row {
+                width: 400px;
+            }
+            .branch-row .branch-wrap {
+                width: 100%;
+            }
+            .leaf {
+                width: 100%;
+                max-width: 400px;
+            }
+            .leaf-front, .leaf-back {
+                padding: 18px 22px;
+                font-size: 0.95rem;
+            }
+            .single-card {
+                width: min(80vw, 420px);
+                margin: 6px auto;
+            }
+            .single-front, .single-back {
+                padding: 18px 22px;
+            }
+            .question-block[id^="calc-"] {
+                padding: 16px 65px;
+            }
+            .compact-card.single-card {
+                width: min(80vw, 420px);
+                margin: 10px auto;
+            }
+            .compact-card.single-card .single-front,
+            .compact-card.single-card .single-back {
+                padding: 18px 22px;
+            }
+            .compact-card.single-card .single-front {
+                min-height: 120px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            /* 排序按钮恢复横排 */
+            [data-qid^="sort"] .btn-row {
+                flex-direction: row;
+                align-items: center;
+            }
+}
+</style>

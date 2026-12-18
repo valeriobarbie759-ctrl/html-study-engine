@@ -1,0 +1,132 @@
+<style>
+/* ==================== 选项列表 ==================== */
+        .options-list { display: flex; flex-direction: column; gap: 0; margin: 8px 0; }
+
+/* ==================== 悬浮窗 ==================== */
+        .migrate-panel {
+            display: none; position: fixed; z-index: 300;
+            background: #fefcf8; border-radius: 10px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+            border: 2px solid #8b7d8b;
+            padding: 2px; flex-direction: column; gap: 2px;
+            touch-action: none; user-select: none; -webkit-user-select: none;
+            top: 50%; right: 0;
+            transform: translateY(-50%);
+            min-width: 44px; width: 96px;
+            resize: none;
+            transition: right 0.25s;
+        }
+        .migrate-panel.collapsed {
+            background: transparent; border: 2px solid transparent; box-shadow: none; padding: 2px 0;
+            min-width: 44px; width: 96px;
+        }
+        .migrate-panel.collapsed .migrate-btns { display: none !important; }
+        .migrate-panel.show { display: flex; }
+        .migrate-panel .migrate-toggle {
+            width: 36px; height: 36px; border-radius: 50%;
+            background: #6b7d8b; border: none; cursor: pointer;
+            position: relative; flex-shrink: 0; align-self: center;
+            transition: transform 0.3s; margin: 1px; padding: 0;
+        }
+        .migrate-panel .migrate-toggle::before,
+        .migrate-panel .migrate-toggle::after {
+            content: ''; position: absolute; background: #fff;
+            top: 50%; left: 50%;
+        }
+        .migrate-panel .migrate-toggle::before {
+            width: 18px; height: 2px; transform: translate(-50%, -50%);
+        }
+        .migrate-panel .migrate-toggle::after {
+            width: 2px; height: 18px; transform: translate(-50%, -50%);
+        }
+        .migrate-panel .migrate-toggle.expanded { transform: rotate(45deg); }
+        .migrate-panel .migrate-btns {
+            display: flex; flex-direction: column; gap: 4px; align-items: stretch;
+        }
+        .migrate-panel .migrate-btns.collapsed { display: none; }
+        .migrate-panel .btn {
+            display: flex; align-items: center; justify-content: flex-start;
+            padding: 8px 14px; border-radius: 8px; border: none;
+            font-size: 0.82rem; font-weight: 600; gap: 6px; width: 100%;
+            cursor: pointer; font-family: inherit; color: #fff;
+        }
+        .migrate-panel .btn-icon {
+            display: inline-block; width: 1.5em; text-align: center; flex-shrink: 0;
+        }
+        .migrate-panel .btn span { display: inline; }
+        .migrate-panel .btn-mode { background: #8b7a9b; }
+        .migrate-panel .btn-clueless { background: #c08060; }
+        .migrate-panel .btn-answer-overlay { background: #4a7a8a; }
+        .migrate-panel .btn-reset-calc { background: #8b7d6b; }
+        .migrate-panel .btn-small {
+            display: flex; align-items: center; justify-content: flex-start;
+            padding: 8px 14px; border-radius: 50px; border: 1.5px solid #ccc;
+            font-size: 0.78rem; font-weight: 600; gap: 6px; width: 100%;
+            background: #fff; cursor: pointer; font-family: inherit;
+        }
+        .migrate-panel .btn-small span { display: inline; }
+        .migrate-panel .btn-migrate { background: #6b7d8b; }
+        .migrate-panel .btn-return { color: #6b7d8b; border-color: #6b7d8b; }
+        .migrate-panel .btn-step-s { color: #3a5a7a; border-color: #8aacc0; }
+        .migrate-panel .btn-formula-s { color: #4a6a4a; border-color: #8ab88d; }
+        .migrate-panel .btn-calc { color: #8a4a4a; border-color: #c09090; }
+        .migrate-panel .btn-hint-s { color: #8a7a3a; border-color: #c9a040; }
+        .migrate-panel .divider {
+            width: 100%; height: 1px; margin: 6px 0; background: #d5c9b5;
+            min-width: 60px;
+        }
+        .migrate-panel .btn-group-major,
+        .migrate-panel .btn-group-minor {
+            grid-template-columns: 1fr;
+            width: 100%;
+        }
+
+/* ==================== 悬浮窗隔离样式（仅手机） ==================== */
+        @media (max-width: 767px) {
+            .migrate-panel { padding: 2px; width: 44px; }
+            .migrate-panel.collapsed { width: 44px; }
+            .migrate-panel .migrate-toggle { width: 36px; height: 36px; margin: 0; }
+            .migrate-panel .migrate-toggle::before { width: 16px; height: 2px; }
+            .migrate-panel .migrate-toggle::after { width: 2px; height: 16px; }
+            .migrate-panel .btn {
+                padding: 0; border-radius: 50%; width: 34px; height: 34px;
+                font-size: 0.9rem; gap: 0; display: flex; align-items: center;
+                justify-content: center; min-width: 34px; border: none;
+            }
+            .migrate-panel .btn .btn-text { display: none; }
+            .migrate-panel .divider { min-width: 40px; }
+            .migrate-panel .btn-small {
+                padding: 0; border-radius: 50%; width: 32px; height: 32px;
+                font-size: 0.9rem; gap: 0; display: flex; align-items: center;
+                justify-content: center; min-width: 32px; border-width: 2px;
+            }
+            .migrate-panel .btn-small .btn-text { display: none; }
+            .migrate-panel .migrate-btns { gap: 6px; align-items: center; }
+        }
+
+/* ==================== 左手模式 ==================== */
+        .left-hand-mode .migrate-panel {
+            left: 4px;
+            right: auto;
+        }
+        /* 左手模式按钮：默认所有设备可见（包括手机） */
+        .left-hand-toggle-row {
+            display: block;
+        }
+        @media (min-width: 768px) {
+            /* 电脑端隐藏左手模式开关 */
+            .left-hand-toggle-row {
+                display: none !important;
+            }
+        }
+        /* ===== 左手模式模块规则已迁移至各模块CSS ===== */
+        /* 骨架只保留：迁移面板定位 + 切换按钮可见性 */
+        @media (max-width: 767px) {
+            /* 预留 */
+        }
+
+/* ==================== 精简模式 ==================== */
+        /* compact-card 由各模块自己控制显示状态 */
+
+/* 桌面布局规则已迁移至 02f_desktop_layout.css */
+</style>

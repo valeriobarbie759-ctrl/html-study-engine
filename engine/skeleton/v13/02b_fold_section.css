@@ -1,0 +1,139 @@
+<style>
+/* ==================== 折叠系统 & 方案 B 纯排版三级跳（v12.4） ==================== */
+        .tree-block,
+        .chapter-block {
+            margin: 0 0 24px 0;
+            padding: 0;
+            margin-left: 0 !important;
+            border-radius: 0;
+            background: none !important;
+        }
+        .tree-block > .chapter-content,
+        .chapter-block > .chapter-content {
+            margin: 0;
+            padding: 0;
+        }
+        .chapter-block.bg-1,
+        .chapter-block.bg-2,
+        .tree-block.bg-1,
+        .tree-block.bg-2,
+        .tree-block.bg-3,
+        .tree-block.bg-4,
+        .tree-block.bg-5 {
+            background: none !important;
+        }
+
+        /* 一级标题（章/套）：大号粗体 + 底部极细通栏横线，零底色零外框 */
+        .chapter-title,
+        .chapter-block.bg-1 .chapter-title,
+        .tree-block > .chapter-title,
+        .tree-block .tree-block .chapter-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: transparent !important;
+            border: none;
+            border-bottom: 1px solid var(--section-border, var(--border));
+            border-radius: 0 !important;
+            padding: 8px 2px 10px;
+            margin: 18px 0 12px 0;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 0.01em;
+            color: var(--text) !important;
+            cursor: pointer;
+            user-select: none;
+            transition: color 0.16s ease;
+        }
+        .chapter-title:hover,
+        .tree-block > .chapter-title:hover {
+            background: transparent !important;
+            color: var(--accent) !important;
+            opacity: 1;
+        }
+        .chapter-arrow,
+        .tree-block > .chapter-title > .chapter-arrow {
+            font-size: 0.72rem;
+            color: var(--muted, #8b7355);
+            transition: transform 0.18s ease;
+            flex-shrink: 0;
+            transform: rotate(90deg);
+        }
+        .chapter-arrow.collapsed,
+        .tree-block > .chapter-title > .chapter-arrow.collapsed {
+            transform: rotate(0deg);
+        }
+        .chapter-content.collapsed { display: none; }
+
+        /* 二级标题（题型小节）：纯文字次级色眉题，零底色、零左竖线、零外框 */
+        .section-title-flat {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: transparent !important;
+            border: none !important;
+            border-left: none !important;
+            border-radius: 0 !important;
+            padding: 4px 2px 8px;
+            margin: 14px 0 4px 0;
+            font-weight: 600;
+            font-size: 0.88rem;
+            letter-spacing: 0.02em;
+            color: var(--muted, #7c6f62) !important;
+            cursor: pointer;
+            user-select: none;
+            transition: color 0.16s ease;
+        }
+        .section-title-flat:hover {
+            color: var(--accent) !important;
+            opacity: 1;
+        }
+        .section-title-flat .fold-arrow {
+            font-size: 0.65rem;
+            color: var(--muted, #8b7355);
+            transition: transform 0.18s ease;
+        }
+        .section-title-flat:not(.collapsed) .fold-arrow {
+            transform: rotate(90deg);
+        }
+
+        .fold-title-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 14px;
+        }
+        .fold-header {
+            cursor: pointer;
+            user-select: none;
+            flex-shrink: 0;
+        }
+        .fold-header:hover .fold-arrow { opacity: 0.75; }
+        .fold-title-row .section-title {
+            margin: 0;
+            flex: 1;
+            border-bottom: 1px solid var(--section-border, var(--border));
+        }
+        .fold-arrow,
+        .mastered-fold-arrow {
+            font-size: 0.7rem;
+            color: var(--muted, #8b7355);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 20px;
+            flex-shrink: 0;
+            transition: transform 0.18s ease;
+            cursor: pointer;
+        }
+        .fold-arrow.expanded,
+        .mastered-fold-arrow.expanded {
+            transform: rotate(90deg);
+        }
+
+        .ch-section-container { margin: 0; padding: 0; }
+        .ch-section-container.collapsed,
+        .chapter-block .mastered-fold-row.collapsed,
+        .chapter-block .mastered-container.collapsed { display: none; }
+</style>

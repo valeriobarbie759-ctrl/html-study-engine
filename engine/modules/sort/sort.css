@@ -1,0 +1,174 @@
+<style>
+/* ==================== 排序题 ==================== */
+.stem { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.stem-text { flex: 1; min-width: 200px; line-height: 1.9; font-weight: 600; font-size: 0.92rem; color: #4a3728; }
+.q-num { color: #8b7355; margin-right: 4px; font-weight: 600; }
+.sort-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; margin-bottom: 12px; min-height: 50px; }
+.sort-item {
+    display: flex; align-items: center; gap: 10px;
+    background: #fff; border: 1.5px solid #d5c9b5; border-radius: 0.8rem;
+    padding: 10px 12px; font-weight: 500; transition: all 0.25s ease;
+    cursor: pointer; user-select: none;
+}
+.badge-slot { width: 28px; height: 28px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; }
+.badge-slot .wrong-badge { display: none; width: 26px; height: 26px; border-radius: 5px; background: #c0392b; color: #fff; font-size: 0.75rem; font-weight: 700; align-items: center; justify-content: center; }
+.badge-slot .check-mark { display: none; color: #5b8c5a; font-size: 1rem; font-weight: 700; }
+.item-text { flex: 1; }
+.sort-item.selected { background: #f0f4f8; border-color: #5b7f9e; }
+.sort-item.correct-final { background: #e8f5e9 !important; border-color: #5b8c5a !important; pointer-events: none; }
+.sort-item.correct-final .check-mark { display: flex; }
+.sort-item.wrong-final { background: #fef2f2 !important; border-color: #c0392b !important; pointer-events: none; }
+.sort-item.wrong-final .wrong-badge { display: inline-flex; }
+.feedback { font-weight: 700; text-align: center; margin: 10px 0 6px; font-size: 0.85rem; display: none; }
+.feedback.show { display: block; }
+.btn-submit-multi {
+    display: block; margin: 0; padding: 10px 24px;
+    border: 2px solid #5b7f9e; background: #eef3f7; border-radius: 20px;
+    cursor: pointer; font-weight: 700; font-size: 0.85rem;
+    color: #3a5a7a; font-family: inherit;
+}
+.btn-submit-multi:active { transform: scale(0.95); }
+.btn-reset-q {
+    padding: 6px 12px;
+    border: 1.5px solid #c9b896; border-radius: 14px;
+    background: #f5ede3; cursor: pointer;
+    font-size: 0.75rem; font-weight: 600; color: #5c4a3a; font-family: inherit;
+    text-align: center; box-sizing: border-box;
+    white-space: nowrap;
+}
+.btn-reset-q:active { transform: scale(0.95); }
+.btn-submit-multi {
+    display: block; margin: 8px auto 0; padding: 10px 24px;
+    border: 2px solid #5b7f9e; background: #eef3f7; border-radius: 20px;
+    cursor: pointer; font-weight: 700; font-size: 0.85rem;
+    color: #3a5a7a; font-family: inherit;
+}
+.btn-submit-multi:active { transform: scale(0.95); }
+.feedback-text {
+    font-size: 0.78rem; font-weight: 600; flex: 1; text-align: center;
+}
+.feedback-text:empty::before { content: '\200B'; }
+
+/* ==================== 左手模式（仅手机） ==================== */
+@media (max-width: 767px) {
+.left-hand-mode .part-feedback-row { flex-direction: row-reverse; }
+.left-hand-mode .part-feedback-actions { align-items: flex-start; }
+.left-hand-mode .feedback-text { text-align: left; }
+.left-hand-mode .btn-submit-multi { margin-left: 0; margin-right: auto; }
+.left-hand-mode .btn-reset-q { margin-left: 0; margin-right: auto; }
+.left-hand-mode [data-qid^="sort"] .btn-row > div:first-child {
+    grid-column: 3; grid-row: 1;
+}
+}
+
+/* ===== v13 排序题：多选同款 ✓ / ! / ✕ 居中印章水印 + 3 套皮肤变量适配 ===== */
+.question-card[data-qtype="sort"] .stem {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+.question-card[data-qtype="sort"] .sort-list {
+    position: relative;
+    z-index: 1;
+}
+.question-card[data-qtype="sort"] .sort-list::before {
+    content: '';
+    position: absolute;
+    inset: -4px 0;
+    z-index: 5;
+    pointer-events: none;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center center;
+    mask-position: center center;
+    -webkit-mask-size: auto 88%;
+    mask-size: auto 88%;
+    opacity: 0;
+}
+.question-card[data-qtype="sort"].multi-result-correct .sort-list::before {
+    background-color: var(--wm-correct);
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M22 64 L48 90 L98 30' fill='none' stroke='%23000' stroke-width='13' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M22 64 L48 90 L98 30' fill='none' stroke='%23000' stroke-width='13' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    --wm-opacity: var(--wm-correct-opacity, 0.34);
+    animation: sortWmStamp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.question-card[data-qtype="sort"].multi-result-missed .sort-list::before {
+    background-color: var(--wm-missed);
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M60 22 L60 72' fill='none' stroke='%23000' stroke-width='13' stroke-linecap='round'/%3E%3Ccircle cx='60' cy='96' r='8' fill='%23000'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M60 22 L60 72' fill='none' stroke='%23000' stroke-width='13' stroke-linecap='round'/%3E%3Ccircle cx='60' cy='96' r='8' fill='%23000'/%3E%3C/svg%3E");
+    --wm-opacity: var(--wm-missed-opacity, 0.38);
+    animation: sortWmStamp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.question-card[data-qtype="sort"].multi-result-wrong .sort-list::before {
+    background-color: var(--wm-wrong);
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M26 26 L94 94 M94 26 L26 94' fill='none' stroke='%23000' stroke-width='14' stroke-linecap='round'/%3E%3C/svg%3E");
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cpath d='M26 26 L94 94 M94 26 L26 94' fill='none' stroke='%23000' stroke-width='14' stroke-linecap='round'/%3E%3C/svg%3E");
+    --wm-opacity: var(--wm-wrong-opacity, 0.42);
+    animation: sortWmStamp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes sortWmStamp {
+    0% { opacity: 0; transform: scale(1.22); }
+    100% { opacity: var(--wm-opacity, 0.34); transform: scale(1); }
+}
+.question-card[data-qtype="sort"] .sort-item {
+    position: relative;
+    z-index: 1;
+    background: var(--opt-bg, var(--card-bg)) !important;
+    border-color: var(--opt-border, var(--border)) !important;
+    color: var(--text) !important;
+}
+.question-card[data-qtype="sort"] .sort-item.selected {
+    background: var(--opt-selected-bg, #dce8f5) !important;
+    border-color: var(--opt-selected-border, #5b7f9e) !important;
+}
+.question-card[data-qtype="sort"] .sort-item.correct-final {
+    background: var(--opt-correct-bg) !important;
+    border-color: var(--opt-correct-border) !important;
+}
+.question-card[data-qtype="sort"] .sort-item.wrong-final {
+    background: var(--opt-wrong-flash-bg, rgba(220, 38, 38, 0.12)) !important;
+    border-color: var(--wrong, #c0392b) !important;
+}
+
+
+/* 与多选题一致的紧凑底栏：主按钮居中三态切换，右侧挂载隐藏式 💡 解析 */
+.question-card[data-qtype="match"] .part-feedback-row,
+.question-card[data-qtype="sort"] .part-feedback-row {
+    align-items: center;
+    margin-top: 8px;
+}
+.question-card[data-qtype="match"] .part-feedback-body,
+.question-card[data-qtype="sort"] .part-feedback-body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.question-card[data-qtype="match"] .part-feedback-body .btn-submit-multi,
+.question-card[data-qtype="sort"] .part-feedback-body .btn-submit-multi {
+    margin: 0;
+}
+.question-card[data-qtype="match"] .btn-submit-multi.is-reset,
+.question-card[data-qtype="sort"] .btn-submit-multi.is-reset {
+    border-color: var(--btn-border, #c9b896);
+    background: var(--btn-soft-bg, #f5ede3);
+    color: var(--btn-soft-text, #5c4a3a);
+}
+.question-card[data-qtype="match"] .wrong-toggle-btn,
+.question-card[data-qtype="sort"] .wrong-toggle-btn {
+    padding: 6px 12px;
+    border: 1.5px solid var(--aux-btn-border, #c9a040);
+    background: var(--aux-btn-bg, #fef9e7);
+    border-radius: 14px;
+    cursor: pointer;
+    font-size: 0.75rem;
+    color: var(--aux-btn-text, #8b6914);
+    font-family: inherit;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.question-card[data-qtype="match"] .feedback-text:empty,
+.question-card[data-qtype="sort"] .feedback-text:empty {
+    display: none;
+}
+
+</style>

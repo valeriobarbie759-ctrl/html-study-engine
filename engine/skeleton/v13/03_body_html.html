@@ -1,0 +1,57 @@
+</head>
+<body>
+<div class="container">
+    <!-- ==================== 全局控制栏 ==================== -->
+    <div class="global-bar">
+        <div class="global-bar-top">
+            <span class="title long-title">📒 下游验收_v12</span>
+            <span class="title short-title" style="display:none">📒 下游验收_v12</span>
+            <span class="stat">已掌握 <span id="masteredCount">0</span>/<span id="totalCount">0</span></span>
+        </div>
+        <div class="global-bar-btns">
+            <button class="btn btn-dir" id="btn-dir" data-action="openSidebar">📋 目录</button>
+            <button class="btn btn-settings" id="btn-settings" data-action="openSettings">⚙️ 设置</button>
+            <button class="btn btn-reveal" id="btn-reveal-all" data-action="toggleReveal">👁️ 全部显示</button>
+            <button class="btn btn-reset-global" data-action="resetAll">🔄 重置</button>
+        </div>
+        <div class="global-progress-track" aria-hidden="true"><div class="global-progress-mastered" id="globalProgressMastered"></div></div>
+    </div>
+
+    <!-- ==================== 第一章容器（由下游_inject.py 生成） ==================== -->
+    <!-- CHAPTER_1_CONTAINERS -->
+
+    <!-- ==================== 平铺模式内容 ==================== -->
+    <div id="flat-content"></div>
+<div class="sidebar-overlay" id="sidebar-overlay" data-action="close-sidebar"></div>
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <span class="sidebar-title">📋 目录</span>
+        <button class="sidebar-close" data-action="close-sidebar">✕</button>
+    </div>
+    <div class="sidebar-body" id="sidebar-body"></div>
+    <div class="sidebar-quick-sheet" id="sidebar-quick-sheet" aria-hidden="true"></div>
+    <div class="sidebar-footer">
+        <button class="btn btn-select-all" data-action="select-all-sections">✅ 全选</button>
+        <button class="btn btn-deselect-all" data-action="deselect-all-sections">⬜ 全不选</button>
+        <button class="btn btn-quick-filter" id="btn-sidebar-quick" data-action="toggle-quick-sheet">⚡ 快选</button>
+    </div>
+</div>
+
+<!-- ==================== 设置弹窗 ==================== -->
+<div class="modal-overlay" id="settings-modal" data-action="close-settings-modal">
+    <div class="modal">
+        <button class="modal-close" data-action="close-settings-modal">✕</button>
+        <div class="modal-title">⚙️ 设置</div>
+        <div id="settings-theme-switcher" class="theme-switcher-wrap"></div>
+        <div id="settings-display-modes" style="margin:12px 0;"></div>
+        <div class="left-hand-toggle-row" style="margin: 16px 0;">
+            <button class="btn" id="left-hand-toggle-btn" data-action="toggle-left-hand" style="width:100%;padding:10px;border-radius:14px;"></button>
+        </div>
+        <div style="margin: 12px 0;">
+            <button class="btn" data-action="clear-all-mastered" style="width:100%;padding:10px;border-radius:14px;background:var(--btn-soft-bg);color:var(--wrong);border:1.5px solid var(--btn-border);">🗑️ 清除所有已掌握</button>
+        </div>
+        <div class="modal-note">设置自动保存</div>
+    </div>
+</div>
+
+<!-- ===== 数据（由下游_inject.py 替换） ===== -->

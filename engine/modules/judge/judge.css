@@ -1,0 +1,42 @@
+<style>
+        .explain-text {
+            display: none; margin-top: 4px; padding: 8px 12px;
+            background: var(--explain-bg); border-left: 3px solid var(--explain-border);
+            border-radius: 0 6px 6px 0; font-size: 0.8rem; color: var(--explain-text); line-height: 1.7;
+            cursor: pointer;
+        }
+        .explain-text.show { display: block; animation: subtleFadeSlide 0.2s ease-out; }
+
+        /* 旧版无骨架时使用 */
+        .q-answer-area {
+            margin-left: auto; margin-right: -3px; text-align: right;
+        }
+        .explain-btn {
+            display: none; padding: 5px 12px; margin-top: 4px;
+            border: 1.5px solid var(--aux-btn-border); background: var(--aux-btn-bg);
+            border-radius: 14px; cursor: pointer; font-size: 0.78rem;
+            font-weight: 600; color: var(--aux-btn-text); font-family: inherit; white-space: nowrap;
+            margin-left: auto; width: fit-content;
+        }
+        .explain-btn.show { display: block; }
+
+        .part-q-answer { text-align: right; }
+        .question-block .part-info-btn {
+            display: block;
+            margin-left: auto;
+            margin-right: 0;
+            margin-top: 4px;
+        }
+        @media (max-width: 767px) {
+        .left-hand-mode .q-answer-area,
+        .left-hand-mode .part-q-answer {
+            display: block; width: 100%;
+            margin-left: 0; margin-right: 0; text-align: left;
+        }
+        .left-hand-mode .explain-btn.show { display: block; margin-left: 0; margin-right: auto; }
+        .left-hand-mode .explain-btn:not(.show) { display: none; }
+        .left-hand-mode .explain-text.show { display: block; animation: subtleFadeSlide 0.2s ease-out; }
+        .left-hand-mode .explain-text:not(.show) { display: none; }
+        .left-hand-mode .judge-result { text-align: left; }
+        }
+</style>

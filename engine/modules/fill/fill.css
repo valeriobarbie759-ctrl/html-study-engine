@@ -1,0 +1,270 @@
+<style>
+                .fill-blank { position: relative; display: inline-block; vertical-align: middle; margin: 0 3px; overflow: hidden; }
+        .answer-text {
+            display: inline-block; padding: 3px 9px; min-width: 20px; text-align: center;
+            font-weight: 700; color: var(--tape-answer, #b53c1f); background: var(--stem-bg);
+            border-radius: 3px; cursor: pointer; user-select: none; -webkit-user-select: none;
+            transition: background 0.3s;
+            text-shadow: none;
+        }
+        .answer-text.revealed-highlight { animation: answerGlow 0.6s ease-out; }
+        .tape-cover {
+            position: absolute; top: 0; left: -2px; right: -2px; bottom: 0; z-index: 10;
+            cursor: pointer; border-radius: 2px;
+            background-color: var(--tape-color);
+            background-image:
+                repeating-linear-gradient(0deg, transparent, transparent 1.5px, rgba(255,255,255,0.35) 1.5px, rgba(255,255,255,0.35) 3px),
+                repeating-linear-gradient(90deg, transparent, transparent 4px, rgba(0,0,0,0.03) 4px, rgba(0,0,0,0.03) 5px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+            transform: rotate(-0.4deg);
+            transition: opacity 0.26s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+        }
+        .tape-cover:hover { transform: rotate(0deg) translateY(-2px); box-shadow: 0 6px 12px rgba(0,0,0,0.15); }
+        .tape-cover.revealed { opacity: 0; transform: rotate(3deg) scale(0.9); }
+        .tape-cover.restoring { animation: tapeRestore 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+/* ==================== 答题纸模式 ==================== */
+        .fill-sheet-row {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+        .fill-sheet-question {
+            flex: 1;
+            min-width: 0;
+        }
+        .fill-sheet-question .q-title {
+            margin-bottom: 0;
+        }
+        .fill-sheet-question .fill-underline {
+            display: inline-block;
+            min-width: 60px;
+            border-bottom: 1.5px solid var(--btn-border);
+            margin: 0 2px;
+        }
+        .fill-sheet-question .fill-sheet-num {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-right: 1px;
+        }
+        .fill-sheet-question .fill-underline-wrap {
+            display: inline-flex;
+            align-items: baseline;
+            white-space: nowrap;
+        }
+        .fill-sheet-answers {
+            flex: 0 0 auto;
+            max-width: 40%;
+            border-left: 2px solid var(--section-border);
+            padding-left: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .fill-sheet-a-row {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .fill-sheet-num {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            flex-shrink: 0;
+            width: 16px;
+            text-align: center;
+        }
+        .fill-sheet-a-wrap {
+            position: relative;
+            display: inline-block;
+            min-width: 20px;
+            min-height: 24px;
+        }
+        .fill-sheet-a-wrap .answer-text {
+            display: block;
+            font-weight: 600;
+            color: var(--tape-answer);
+            font-size: 0.85rem;
+            word-break: break-word;
+            padding: 1px 4px;
+        }
+        .fill-sheet-a-wrap .tape-cover {
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            right: -1px;
+            bottom: -1px;
+            z-index: 10;
+            cursor: pointer;
+            border-radius: 2px;
+            background-color: var(--tape-color);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+            transition: all 0.3s ease;
+        }
+        .fill-sheet-a-wrap .tape-cover.revealed {
+            opacity: 0;
+            transform: rotate(3deg) scale(0.9);
+        }
+
+        /* ==================== 左手模式（仅手机） ==================== */
+        @media (max-width: 767px) {
+        .left-hand-mode .fill-sheet-row {
+            flex-direction: column;
+        }
+        .left-hand-mode .fill-sheet-answers {
+            border-left: none;
+            border-top: 2px solid var(--section-border);
+            padding-left: 0;
+            padding-top: 10px;
+            margin-top: 10px;
+            max-width: 100%;
+            width: 100%;
+        }
+        .left-hand-mode .fill-blank { text-align: left; }
+        }
+            .fill-blank { margin: 0 3px; }
+            .tape-cover { top: 1px; left: -1px; right: -1px; bottom: 1px; }
+/* 模式切换：CSS-only */
+.fill-mode-sheet { display: none; }
+._fill_sheet .fill-mode-inline { display: none; }
+._fill_sheet .fill-mode-sheet { display: block; }
+
+/* ==================== 填空题纯行内纸带 + 临时分身掀飞动效 ==================== */
+.fill-mode-inline .q-title,
+.fill-mode-sheet .q-title {
+    display: block;
+    line-height: 2.0;
+    margin-bottom: 0;
+}
+.fill-mode-inline .q-title .mastered-checkbox,
+.fill-mode-sheet .q-title .mastered-checkbox {
+    vertical-align: -3px;
+    margin-right: 6px;
+}
+.fill-mode-inline .q-title .q-num,
+.fill-mode-sheet .q-title .q-num {
+    display: inline;
+    margin-right: 4px;
+}
+/* 纯行内纸带：100% 同基线、任意长空自然跨行折行 */
+.fill-mode-inline .part-tape.part-tape-inline {
+    display: inline;
+    position: static;
+    vertical-align: baseline;
+    margin: 0;
+    overflow: visible;
+}
+.fill-mode-inline .part-tape.part-tape-inline .part-tape-cover {
+    position: static;
+    display: inline;
+    transform: none;
+    opacity: 1;
+    z-index: auto;
+    padding: 2px 7px;
+    margin: 0 2px;
+    border-radius: 3px;
+    font-weight: 700;
+    color: transparent;
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    border: none !important;
+    background-color: transparent;
+    background-image:
+        var(--tape-pattern, none),
+        linear-gradient(var(--tape-color), var(--tape-color));
+    background-repeat: repeat, no-repeat;
+    background-position: 0 0, right center;
+    background-size: var(--tape-pattern-size, 18px 18px), 100% 100%;
+    box-shadow: var(--tape-edge-shadow, inset 0 -1px 0 rgba(180, 155, 115, 0.35));
+    transition: background-size 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s ease, box-shadow 0.22s ease;
+}
+.fill-mode-inline .part-tape.part-tape-inline .part-tape-cover.tape-short { white-space: nowrap; }
+.fill-mode-inline .part-tape.part-tape-inline .part-tape-cover:hover {
+    transform: none;
+    box-shadow: var(--tape-hover-shadow);
+}
+/* 揭开后：去掉米黄底色块，只留干净红字 + 极细浅红下划线 */
+.fill-mode-inline .part-tape.part-tape-inline .part-tape-cover.revealed {
+    opacity: 1;
+    transform: none;
+    border: none !important;
+    background-size: 0% 0%, 0% 100%;
+    color: var(--tape-answer, #b53c1f);
+    box-shadow: inset 0 -1.5px 0 var(--tape-underline, rgba(181, 60, 31, 0.28));
+}
+/* 单点触发分身掀飞时，底层纸带瞬间让位给分身，避免双层重影 */
+.fill-mode-inline .part-tape.part-tape-inline .part-tape-cover.ghost-peeling {
+    transition: color 0.16s ease 0.04s, box-shadow 0.18s ease;
+}
+.fill-mode-inline .part-tape.part-tape-inline .part-tape-cover.restoring {
+    animation: none;
+}
+
+/* 临时分身贴纸：两段接续动画（0%→36% 掀起来，36%→100% 顺势微旋飞走） */
+.tape-ghost-clone {
+    position: absolute;
+    z-index: 999;
+    pointer-events: none;
+    border-radius: 3px;
+    border: none;
+    background-color: var(--tape-color);
+    background-image: var(--tape-pattern, none);
+    background-size: var(--tape-pattern-size, 18px 18px);
+    transform-origin: left bottom;
+    will-change: transform, opacity;
+    animation: tapeGhostPeelFly 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes tapeGhostPeelFly {
+    0% {
+        transform: perspective(500px) rotateX(0deg) rotateZ(0deg) translate3d(0, 0, 0) scale(1);
+        opacity: 1;
+        box-shadow: 0 1px 2px rgba(74, 55, 40, 0.14);
+    }
+    36% {
+        transform: perspective(500px) rotateX(22deg) rotateZ(-2.5deg) translate3d(2px, -6px, 0) scale(1.03);
+        opacity: 1;
+        box-shadow: 0 8px 16px rgba(74, 55, 40, 0.2);
+    }
+    100% {
+        transform: perspective(500px) rotateX(34deg) rotateZ(5deg) translate3d(16px, -24px, 0) scale(0.92);
+        opacity: 0;
+        box-shadow: 0 14px 24px rgba(74, 55, 40, 0.08);
+    }
+}
+
+.fill-mode-inline .part-tape.part-tape-inline .part-tape-cover.ghost-land-snap {
+    transition: none !important;
+}
+.fill-mode-inline .part-tape.part-tape-inline .part-tape-cover.ghost-landing {
+    transition: none;
+}
+.tape-ghost-clone.landing {
+    transform-origin: left bottom;
+    animation: tapeGhostLandBack 0.30s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes tapeGhostLandBack {
+    0% {
+        transform: perspective(500px) rotateX(26deg) rotateZ(4.5deg) translate3d(12px, -18px, 0) scale(1.04);
+        opacity: 0;
+        box-shadow: 0 12px 22px rgba(74, 55, 40, 0.08);
+    }
+    76% {
+        transform: perspective(500px) rotateX(0deg) rotateZ(-0.4deg) translate3d(0, 0, 0) scale(0.985);
+        opacity: 1;
+        box-shadow: 0 2px 5px rgba(74, 55, 40, 0.16);
+    }
+    100% {
+        transform: perspective(500px) rotateX(0deg) rotateZ(0deg) translate3d(0, 0, 0) scale(1);
+        opacity: 1;
+        box-shadow: var(--tape-edge-shadow, inset 0 -1px 0 rgba(180, 155, 115, 0.35));
+    }
+}
+.tape-ghost-clone.ghost-fadeout {
+    animation: none !important;
+    opacity: 0 !important;
+    transition: opacity 0.08s ease-out !important;
+}
+</style>
