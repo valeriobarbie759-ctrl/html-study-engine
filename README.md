@@ -11,8 +11,42 @@
 
 ## 直接下载离线试用包
 
-- 前往 **Releases** 下载 `离线自测工具-V21-公开试用.zip`：<https://github.com/valeriobarbie759-ctrl/html-study-engine/releases/latest>
+- 前往 **Releases** 下载 `html-study-engine-v21.zip`：<https://github.com/valeriobarbie759-ctrl/html-study-engine/releases/latest>
 - 解压后直接用 Chrome 或 Edge 打开 `demo.html` 即可开始体验（纯英文路径，兼容各操作系统与解压软件）。
+
+---
+
+## 界面与操作演示
+
+![操作演示](./docs/media/demo-walkthrough.gif)
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="./docs/media/desktop-focus.png" alt="单题专注模式与胶带遮盖" width="100%" /><br/>
+      <sub><b>单题专注模式</b>：左侧目录筛选 + 胶带逐空揭开</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="./docs/media/desktop-long.png" alt="长卷模式连续刷题" width="100%" /><br/>
+      <sub><b>长卷模式</b>：多题连续浏览、批量遮盖与掌握标记</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="./docs/media/desktop-dark.png" alt="深海墨皮肤与单选判分" width="100%" /><br/>
+      <sub><b>深海墨主题</b>：单选即时判分与解析联动</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="./docs/media/desktop-sync.png" alt="电脑与手机离线进度同步" width="100%" /><br/>
+      <sub><b>跨设备离线同步</b>：导出带进度网页 / 进度码互传</sub>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="./docs/media/mobile-touch.png" alt="手机端触屏界面" width="260" /><br/>
+  <sub><b>手机触屏适配</b>：S0~S3 渐进遮盖、换一批关键词与底部单手操作栏</sub>
+</p>
 
 ---
 

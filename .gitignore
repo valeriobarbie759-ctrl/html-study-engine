@@ -2,6 +2,7 @@ __pycache__/
 *.pyc
 *.log
 *.png
+!docs/media/*.png
 trial.html
 .DS_Store
 Thumbs.db
