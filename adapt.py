@@ -20,6 +20,8 @@ def adapt_cards(page):
     placeholder = '<span class="mastered-checkbox" title="标记已掌握"></span><span class="stem-text">'
     page = page.replace(placeholder, '<span class="stem-text">')
     # Preserve the original correct-only result. Never show discarded ranks.
+    page = page.replace("unit.setAttribute('data-tree-id', item.id);",
+                        "unit.setAttribute('data-tree-id', item.id);\n    if (item.type) unit.dataset.studyType = item.type;")
     page = page.replace("if (!isCorrect) item.querySelector('.wrong-badge').textContent = userIdx + 1;", "")
     # Replay the same grader on load without resetting a locked card or saving mid-load.
     for kind in ('Sort', 'Match'):

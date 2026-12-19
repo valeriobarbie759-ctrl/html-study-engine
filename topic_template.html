@@ -4933,6 +4933,14 @@ body.touch-mode #focus-sheet-body :is(.focus-list,.chapter-questions,.directory-
  min-width:0;max-width:100%;box-sizing:border-box
 }
 body.touch-mode #focus-sheet-body .focus-list-item{width:100%;overflow:hidden}
+
+html body .part-tape .part-tape-cover.revealed,
+html body .tree-unit.is-short-progressive .part-tape.part-tape-inline.short-prog-tape .part-tape-cover.revealed,
+html body .fill-mode-inline .part-tape.part-tape-inline .part-tape-cover.revealed {
+  box-shadow: none !important;
+  border: none !important;
+  text-decoration: none !important;
+}
 </style><style>.v20-sync-zone {
   box-sizing: border-box;
   max-width: 100%;
@@ -10394,6 +10402,11 @@ function loadProgress() {
     function getBlockType(block) {
         if (!block) return 'other';
         if (block.dataset.studyType) return block.dataset.studyType;
+        var secWrap = block.closest && block.closest('[id$="-container"]');
+        if (secWrap && secWrap.id) {
+            var mType = secWrap.id.match(/-(fill|single|multi|judge|cards|short|essay|sort|match)-container$/);
+            if (mType) return mType[1];
+        }
         var kind = (block.dataset.focusUid || block.dataset.qid || block.id || '').split('_')[0];
         if (['short','essay','cards','match','sort','judge','single','multi','fill'].includes(kind)) return kind;
         if (block.classList.contains('tree-unit')) {
@@ -13344,29 +13357,57 @@ function initLongScrollSightline() {
         return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
     }
 
+    function matchMathSpanAt(str, pos) {
+        var rest = str.slice(pos);
+        var m = rest.match(/^(?:\$\$[\s\S]+?\$\$|\$(?!\$)[^$\n]+?\$|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\])/);
+        return m ? m[0] : '';
+    }
+
     function segmentShortWords(text) {
         var rawTokens = [];
-        try {
-            if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
-                var seg = new Intl.Segmenter('zh-CN', { granularity: 'word' });
-                var it = seg.segment(text);
-                for (var item of it) {
-                    rawTokens.push({ text: item.segment, isWord: !!item.isWordLike });
+        function pushPlain(slice) {
+            if (!slice) return;
+            var pushed = false;
+            try {
+                if (typeof Intl !== 'undefined' && typeof Intl.Segmenter === 'function') {
+                    var seg = new Intl.Segmenter('zh-CN', { granularity: 'word' });
+                    var it = seg.segment(slice);
+                    for (var item of it) {
+                        rawTokens.push({ text: item.segment, isWord: !!item.isWordLike });
+                    }
+                    pushed = true;
+                }
+            } catch (e) {}
+            if (!pushed) {
+                var re = /([\u4e00-\u9fa5]{2,4}|[A-Za-z0-9_]+|[^\u4e00-\u9fa5A-Za-z0-9_]+)/g;
+                var m;
+                while ((m = re.exec(slice)) !== null) {
+                    var s = m[0];
+                    rawTokens.push({ text: s, isWord: !SHORT_PUNCT_RE.test(s) });
                 }
             }
-        } catch (e) {}
-        if (!rawTokens.length) {
-            var re = /([\u4e00-\u9fa5]{2,4}|[A-Za-z0-9_]+|[^\u4e00-\u9fa5A-Za-z0-9_]+)/g;
-            var m;
-            while ((m = re.exec(text)) !== null) {
-                var s = m[0];
-                rawTokens.push({ text: s, isWord: !SHORT_PUNCT_RE.test(s) });
-            }
         }
+        var idx = 0;
+        var last = 0;
+        while (idx < text.length) {
+            var ch = text[idx];
+            if (ch === '$' || ch === '\\') {
+                var span = matchMathSpanAt(text, idx);
+                if (span) {
+                    pushPlain(text.slice(last, idx));
+                    rawTokens.push({ text: span, isWord: true });
+                    idx += span.length;
+                    last = idx;
+                    continue;
+                }
+            }
+            idx++;
+        }
+        pushPlain(text.slice(last));
         return rawTokens;
     }
 
-    // AI 语义词块优先切分器：严格按上游 AI 标定的专业术语边界切分，绝不拦腰斩断术语
+    // AI 语义词块优先切分器：严格按上游 AI 标定的专业术语边界切分，绝不拦腰斩断术语或公式
     function segmentByAiTerms(body, aiTerms) {
         if (!Array.isArray(aiTerms) || !aiTerms.length) return null;
         var sorted = aiTerms
@@ -13380,10 +13421,11 @@ function initLongScrollSightline() {
         var n = body.length;
         var matchedAny = false;
         while (i < n) {
+            var mathSpan = (body[i] === '$' || body[i] === '\\') ? matchMathSpanAt(body, i) : '';
             var hit = '';
             for (var k = 0; k < sorted.length; k++) {
                 var term = sorted[k];
-                if (body.startsWith(term, i)) {
+                if (body.startsWith(term, i) && (!mathSpan || term.length >= mathSpan.length)) {
                     hit = term;
                     break;
                 }
@@ -13392,6 +13434,9 @@ function initLongScrollSightline() {
                 tokens.push({ text: hit, isWord: true, isAiTerm: true });
                 matchedAny = true;
                 i += hit.length;
+            } else if (mathSpan) {
+                tokens.push({ text: mathSpan, isWord: true, isAiTerm: false });
+                i += mathSpan.length;
             } else {
                 // 收集非 AI 词块的普通连接文本（按标点与文本拆开，便于 S2 保留标点）
                 var ch = body[i];
@@ -13438,7 +13483,7 @@ function initLongScrollSightline() {
         var prefix = '';
         var body = text;
         var colonM = text.match(/^((?:第[一二三四五六七八九十\d]+[，,、\s]*)?[①②③④⑤⑥⑦⑧⑨⑩\d\.、（）\(\)\s]*[^：:。；]{1,14}[：:])(.*)$/);
-        if (colonM && colonM[2] && colonM[2].trim().length >= 4) {
+        if (colonM && colonM[2] && colonM[2].trim().length >= 4 && (colonM[1].split('$').length % 2 === 1)) {
             prefix = colonM[1];
             body = colonM[2];
         } else {
@@ -13617,6 +13662,9 @@ function initLongScrollSightline() {
         });
 
         paintMarks(unit);
+        if (typeof window.v13RenderMath === 'function') {
+            window.v13RenderMath(unit);
+        }
         var bar = unit.querySelector('.short-stage-bar');
         if (bar) {
             bar.setAttribute('data-stage', String(stage));

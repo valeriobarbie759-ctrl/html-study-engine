@@ -1,4 +1,4 @@
-# HTML Study Engine（V21）
+# HTML Study Engine（V22）
 
 一个**纯离线、单文件 HTML 交互式自测复习引擎**。无需安装软件、无需搭建服务器，把题库编译成一个独立的 `.html` 文件，就能直接在手机和电脑浏览器上刷题、遮盖答案、自动判分并保存进度。
 
@@ -11,7 +11,7 @@
 
 ## 直接下载离线试用包
 
-- 前往 **Releases** 下载 `html-study-engine-v21.zip`：<https://github.com/valeriobarbie759-ctrl/html-study-engine/releases/latest>
+- 前往 **Releases** 下载 `html-study-engine-v22.zip`：<https://github.com/valeriobarbie759-ctrl/html-study-engine/releases/latest>
 - 解压后直接用 Chrome 或 Edge 打开 `demo.html` 即可开始体验（纯英文路径，兼容各操作系统与解压软件）。
 
 ---
@@ -55,9 +55,9 @@
 不需要自己写一行代码，也不用理解 JSON 结构——直接让 AI 帮你把 PDF / Word 复习题变成刷题网页：
 
 1. **第 1 步：下载工具包**
-   前往 [Releases](https://github.com/valeriobarbie759-ctrl/html-study-engine/releases/latest) 下载 `html-study-engine-v21.zip`（**不用解压**，整包直接留着给 AI 看就行）。
+   前往 [Releases](https://github.com/valeriobarbie759-ctrl/html-study-engine/releases/latest) 下载 `html-study-engine-v22.zip`（**不用解压**，整包直接留着给 AI 看就行）。
 2. **第 2 步：把压缩包和你的题库一起丢给 AI**
-   打开任意支持上传文件并运行代码的 AI（如 ChatGPT / Codex / Claude / Gemini / Cursor 等），把 **`html-study-engine-v21.zip`** 和你的复习资料（**PDF / Word / 题库文档 / 笔记** 都可以）一起发给它。
+   打开任意支持上传文件并运行代码的 AI（如 ChatGPT / Codex / Claude / Gemini / Cursor 等），把 **`html-study-engine-v22.zip`** 和你的复习资料（**PDF / Word / 题库文档 / 笔记** 都可以）一起发给它。
 3. **第 3 步：复制下面这段话发给 AI，拿回 `.html` 直接开刷**
    AI 会自动阅读包里的 `README.txt` 和 `demo.json` 规范，模仿结构整理好题目并编译出一个独立的 `.html` 文件发还给你。你只需在电脑双击打开，或通过微信发到手机浏览器，就能立刻离线刷题：
 

@@ -245,6 +245,11 @@
     function getBlockType(block) {
         if (!block) return 'other';
         if (block.dataset.studyType) return block.dataset.studyType;
+        var secWrap = block.closest && block.closest('[id$="-container"]');
+        if (secWrap && secWrap.id) {
+            var mType = secWrap.id.match(/-(fill|single|multi|judge|cards|short|essay|sort|match)-container$/);
+            if (mType) return mType[1];
+        }
         var kind = (block.dataset.focusUid || block.dataset.qid || block.id || '').split('_')[0];
         if (['short','essay','cards','match','sort','judge','single','multi','fill'].includes(kind)) return kind;
         if (block.classList.contains('tree-unit')) {

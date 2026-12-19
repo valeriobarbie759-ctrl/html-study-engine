@@ -291,3 +291,11 @@ body.touch-mode #focus-sheet-body :is(.focus-list,.chapter-questions,.directory-
  min-width:0;max-width:100%;box-sizing:border-box
 }
 body.touch-mode #focus-sheet-body .focus-list-item{width:100%;overflow:hidden}
+
+html body .part-tape .part-tape-cover.revealed,
+html body .tree-unit.is-short-progressive .part-tape.part-tape-inline.short-prog-tape .part-tape-cover.revealed,
+html body .fill-mode-inline .part-tape.part-tape-inline .part-tape-cover.revealed {
+  box-shadow: none !important;
+  border: none !important;
+  text-decoration: none !important;
+}
